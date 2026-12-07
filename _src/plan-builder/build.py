@@ -1,5 +1,6 @@
 import base64
-F='/tmp/claude-0/-home-claude/1d1455d7-db0b-5af3-a31d-367b13a3ce8a/scratchpad/fonts'
+import os
+F=os.environ.get('SDG_FONTS','/home/claude/work/fonts')
 cg=F+'/fontsource-cormorant-garamond-5.0.13/files/cormorant-garamond-latin-'
 js=F+'/fontsource-josefin-sans-5.0.17/files/josefin-sans-latin-'
 mu=F+'/fontsource-mulish-5.0.17/files/mulish-latin-'

@@ -94,7 +94,23 @@ h3.t{font-family:CG;font-weight:600;font-size:16pt;color:var(--rust);margin:14pt
 .dots li:before{content:"";position:absolute;left:2pt;top:6.5pt;width:6pt;height:6pt;border-radius:50%;background:var(--peach)}
 .step{display:grid;grid-template-columns:30pt 1fr;gap:10pt;border:1.5px solid var(--line);border-radius:9pt;padding:11pt 13pt 6pt;margin-bottom:8pt;break-inside:avoid}
 .step .num{width:26pt;height:26pt;border-radius:50%;background:var(--rust);color:#fff;font-family:JS;font-weight:600;font-size:12pt;display:grid;place-items:center;line-height:1;padding-top:2pt}
-.step .ttl{font-family:CG;font-weight:600;font-size:14.5pt;line-height:1.2;color:var(--plum);margin-bottom:4pt}
+.step .ttl{font-family:CG;font-weight:600;font-size:15pt;line-height:1.2;color:var(--plum);margin-bottom:3pt}
+.step .why{color:#5a4048;font-size:10pt;margin-bottom:5pt}
+.step .why b{color:var(--rust);font-family:JS;font-weight:600;font-size:7pt;letter-spacing:.16em;text-transform:uppercase;margin-right:4pt}
+.step .dots{margin:2pt 0 6pt}
+.step .rows{display:grid;grid-template-columns:92pt 1fr;border-top:1px solid var(--line);margin:4pt 0 3pt}
+.step .rows>div{padding:4pt 0;border-bottom:1px solid var(--line);font-size:10pt;line-height:1.4}
+.step .rows>div:nth-child(odd){font-family:JS;font-weight:600;font-size:7pt;letter-spacing:.15em;text-transform:uppercase;color:var(--rust);padding-top:5.5pt}
+.step .rows>div:nth-last-child(-n+2){border-bottom:0}
+.step .rows .notyet{color:#7a6168}
+.step p.more{font-size:10pt}
+.info2{display:grid;grid-template-columns:1fr 1fr;gap:8pt;margin-top:12pt;break-inside:avoid}
+.info2 .ib{background:var(--sage-t);border:1.5px solid var(--sage);border-radius:9pt;padding:9pt 12pt 4pt}
+.info2 .ib .k{font-family:JS;font-weight:600;font-size:7pt;letter-spacing:.2em;text-transform:uppercase;color:#5d6430;margin-bottom:3pt}
+.info2 .ib p{font-size:10pt}
+.callmaya{display:block;margin:6pt 0 4pt;background:var(--rust);color:#fff!important;text-decoration:none!important;border-radius:99pt;padding:7pt 14pt;font-family:JS;font-weight:600;font-size:8pt;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+.sub2{display:grid;gap:5px;padding-left:24px;margin:2px 0 4px}
+.cover h1.wrap{white-space:normal;font-size:48pt;line-height:1}
 .along{background:var(--sage-t);border:1.5px solid var(--sage);border-radius:9pt;padding:11pt 14pt 5pt;margin-top:14pt;break-inside:avoid}
 .along b{color:#5d6430}
 .card{border:1.5px solid var(--line);border-radius:9pt;padding:12pt 14pt 6pt;margin-bottom:10pt;break-inside:avoid}
@@ -116,6 +132,9 @@ h3.t{font-family:CG;font-weight:600;font-size:16pt;color:var(--rust);margin:14pt
 .comm .note ul{list-style:disc;padding-left:14pt}
 .comm .note li{margin-bottom:3pt}
 .coming{margin-top:16pt;background:var(--plum);color:#fff;border-radius:10pt;padding:14pt 18pt 8pt;break-inside:avoid}
+.coming.quotebox{text-align:center;padding:20pt 26pt 14pt}
+.coming .qq{font-family:CG;font-style:italic;font-weight:500;font-size:16.5pt;line-height:1.4;color:#fff;text-wrap:balance}
+.coming .sig{font-family:JS;font-weight:600;font-size:8pt;letter-spacing:.2em;text-transform:uppercase;color:var(--peach);margin-top:8pt}
 .coming .k{font-family:CG;font-weight:600;font-size:18pt;margin-bottom:4pt;color:var(--peach)}
 .page a{color:var(--rust);text-decoration:underline;text-underline-offset:2px}
 .dots.checks li:before{border-radius:3pt;background:#fff;border:1.5px solid var(--rust);width:8pt;height:8pt;top:4.5pt;left:0}
@@ -153,6 +172,7 @@ h3.t{font-family:CG;font-weight:600;font-size:16pt;color:var(--rust);margin:14pt
   <label for="packet">Packet</label>
   <select id="packet">
    <option value="y2027">2027 Goal Planning Session</option>
+   <option value="newpt">New Patient</option>
   </select>
 
   <div class="row2">
@@ -160,7 +180,7 @@ h3.t{font-family:CG;font-weight:600;font-size:16pt;color:var(--rust);margin:14pt
    <div><label for="rd">Dietitian</label><input id="rd" autocomplete="off"></div>
   </div>
   <div class="row2">
-   <div><label for="start">Plan-start visit</label><input id="start" autocomplete="off" placeholder="e.g. Jan 20, 2027"></div>
+   <div><label for="start" id="startlab">Plan-start visit</label><input id="start" autocomplete="off" placeholder="e.g. Jan 20, 2027"></div>
    <div><label for="here">You are here</label>
     <select id="here"><option value="1">Phase One</option><option value="2">Phase Two</option><option value="3">Phase Three</option></select></div>
   </div>
@@ -173,18 +193,25 @@ h3.t{font-family:CG;font-weight:600;font-size:16pt;color:var(--rust);margin:14pt
   <textarea id="goal" class="small" rows="2" placeholder="e.g. Average blood sugar from 165 to under 130 and weight from 182 to 150 lb by June 2027"></textarea>
   <label for="startpt">Where they are starting</label>
   <textarea id="startpt" class="small" rows="2" placeholder="e.g. Average blood sugar 165, A1c 7.8, weight 182 lb"></textarea>
-  <label for="aff">2027 affirmation, positive words only</label>
-  <textarea id="aff" class="small" rows="2" placeholder="e.g. In 2027, I feel encouraged and motivated."></textarea>
+  <div id="affwrap"><label for="aff">2027 affirmation, positive words only</label>
+  <textarea id="aff" class="small" rows="2" placeholder="e.g. In 2027, I feel encouraged and motivated."></textarea></div>
   <p class="hint">These fill in from Heidi's draft. Fix them here; your edits win and the rest of the draft stays as is.</p>
   <label>SDG support for this patient</label>
   <div class="sup" id="sup">
    <label class="ck"><input type="checkbox" value="SDG GLP-1 Program"> SDG GLP-1 Program</label>
    <label class="ck"><input type="checkbox" value="Accountability Program"> Accountability Program</label>
-   <label class="ck"><input type="checkbox" value="Emotional Eating Class"> Emotional Eating Class</label>
-   <label class="ck"><input type="checkbox" value="Events and Connection"> Events and Connection</label>
-   <label class="ck"><input type="checkbox" value="Hormone services with Dr. Reker"> Hormone services with Dr. Reker</label>
-   <label class="ck"><input type="checkbox" value="Functional gut health consult with Taylor"> Functional gut health consult with Taylor</label>
+   <label class="ck"><input type="checkbox" id="evck" value="Events and Connection"> Events and Connection</label>
+   <input id="supevents" autocomplete="off" placeholder="Which events? (you specify)">
+   <label class="ck"><input type="checkbox" id="fmn" value="Functional Medicine and Nutrition"> Functional Medicine and Nutrition</label>
+   <div class="sub2" id="fmnsub">
+    <label class="ck"><input type="checkbox" value="Optimize"> Optimize</label>
+    <label class="ck"><input type="checkbox" value="Hormones"> Hormones</label>
+    <label class="ck"><input type="checkbox" value="Weight Loss"> Weight Loss</label>
+    <label class="ck"><input type="checkbox" value="Vitamins and Minerals"> Vitamins and Minerals</label>
+    <label class="ck"><input type="checkbox" value="Gut Health"> Gut Health</label>
+   </div>
    <input id="supother" autocomplete="off" placeholder="Other (optional)">
+   <label class="ck" style="margin-top:6px"><input type="checkbox" id="callmaya"> <b>Ask them to book a 15-minute call with Maya</b></label>
   </div>
 
   <div class="btns">
@@ -206,9 +233,10 @@ h3.t{font-family:CG;font-weight:600;font-size:16pt;color:var(--rust);margin:14pt
    Each packet is a list of modules. The 2027 packet is first;
    the long-term New Patient packet will reuse the same modules
    (cover, plan, details) and swap the community pages. */
+const MAYA_CALL = 'https://sdg.intakeq.com/booking?serviceId=68c0e8e5-5097-4298-bee4-f5482008c1e0';
 const CONTENT = {
  y2027: {
-  title: ['My', '2027', 'Plan'],
+  titleHTML: 'My <em>2027</em> Plan', docTitle: 'My 2027 Plan', affirmation: true, startLabel: 'Plan-start visit', obstaclesTitle: 'Obstacles are expected in 2027',
   eyebrow: '2027 Goal Planning',
   footer: 'Southwest Dietitian Group  ·  My 2027 Plan',
   modules: ['cover', 'plan', 'details', 'obstacles', 'community'],
@@ -232,17 +260,40 @@ const CONTENT = {
   closing: ['Every BODY is different, and this is YOUR body\u2019s plan. All you need to do is show up and take the right next step. And when you forget what that step is or feel lost, we\u2019re here to help, every step of the way.', 'Your SDG team']
  }
 };
+/* New Patient: same pages, no 2027 extras */
+CONTENT.newpt = {
+ titleHTML: 'My <em>Individualized</em><br>Nutrition Plan', h1cls: 'wrap', docTitle: 'My Individualized Nutrition Plan',
+ affirmation: false, startLabel: 'Next visit', obstaclesTitle: 'Obstacles are expected',
+ eyebrow: 'Your nutrition plan',
+ footer: 'Southwest Dietitian Group  \u00b7  My Individualized Nutrition Plan',
+ modules: ['cover', 'plan', 'details', 'obstacles', 'community'],
+ connect: {url: 'https://sdgprograms.com/', short: 'sdgprograms.com'},
+ community: {
+  heading: 'Get connected',
+  intro: CONTENT.y2027.community.intro,
+  lead: 'Here\u2019s what\u2019s available to you now.',
+  items: [
+   {h: 'Join Connection Space', html: CONTENT.y2027.community.items[0].html.replace('where your 2027 Workbook, the 14-Day Reset guide, meal plans, and class replays live', 'where meal plans, recipes, trackers, and class replays live')},
+   {h: 'Get your resources', html: '<p>Inside Connection Space, go to the <b>Patient Resource Library</b> for trackers, meal plans, recipes, and more, all free for SDG patients.</p>'},
+   CONTENT.y2027.community.items[3],
+   CONTENT.y2027.community.items[4]
+  ],
+  quoteBox: true
+ },
+ closing: CONTENT.y2027.closing
+};
 
 /* ================= PARSER ================= */
 const clean = s => s.replace(/\*\*/g,'').replace(/^["“”]+|["“”]+$/g,'').replace(/\s+/g,' ').trim();
 function parse(txt){
  const mk = txt.search(/PATIENT[- ]FACING DRAFT/i);
  if (mk >= 0) txt = txt.slice(txt.indexOf('\n', mk) + 1);
- const d = {start:'', goal:'', why:'', pace:'', p1:[], steps:[], p3:[], along:'', reset:'', hard:'', before:[], next:'', extra:[]};
+ const d = {start:'', goal:'', why:'', pace:'', p1:[], steps:[], p3:[], along:'', monitor:'', visits:'', reset:'', hard:'', before:[], next:'', extra:[]};
  const labels = [
   [/^your goal\s*:/i,'goal'], [/^(your )?starting point\s*:/i,'start'], [/^why it matters( to you)?\s*:/i,'why'], [/^(your |my )?(2027 )?affirmation\s*:/i,'why'], [/^your pace\s*:/i,'pace'],
   [/^your 14[- ]day reset\s*:/i,'reset'], [/^when things (get hard|stall)\s*:/i,'hard'],
-  [/^(steps to take )?before your next (visit|appointment)\s*:/i,'before'], [/^your labs\s*:/i,'labs'], [/^your next (visit|appointment)\s*:/i,'next']];
+  [/^(steps to take )?before your next (visit|appointment)\s*:/i,'before'], [/^your labs\s*:/i,'labs'], [/^your next (visit|appointment)\s*:/i,'next'],
+  [/^(what )?we('|’)?ll monitor\s*:|^what we will monitor\s*:|^monitoring\s*:/i,'monitor'], [/^how often (we('|’)?ll|we will) meet\s*:|^visit frequency\s*:|^your visits\s*:|^how often we meet\s*:/i,'visits']];
  let sec = null, cur = null;
  for (let raw of txt.split(/\r?\n/)){
   let line = clean(raw);
@@ -258,17 +309,55 @@ function parse(txt){
    else d[sec] = rest;
    continue; }
   const st = line.match(/^step\s*(\d+)\s*[.:)\-]?\s*(.*)$/i);
-  if (st){ sec='p2'; cur={n:st[1], text:st[2]}; d.steps.push(cur); continue; }
+  if (st){ sec='p2'; cur={n:st[1], text:st[2], todo:[], f:{}}; d.steps.push(cur); continue; }
+  if (sec==='p2' && cur){ const lab = STEPLAB.find(([re]) => re.test(line));
+   if (lab){ const val = line.replace(lab[0],'').trim(); cur.f[lab[1]] = (cur.f[lab[1]] ? cur.f[lab[1]]+' ' : '') + val; cur.last = lab[1]; continue; } }
   const bullet = /^[-•*●]\s+/.test(raw.trim());
   const item = line.replace(/^[-•*●]\s+/,'');
   if (sec==='p1') d.p1.push({b:bullet, t:item});
-  else if (sec==='p2'){ if (cur) cur.text += ' ' + item; else d.steps.push(cur={n:String(d.steps.length+1), text:item}); }
+  else if (sec==='p2'){
+   if (!cur) d.steps.push(cur={n:String(d.steps.length+1), text:item, todo:[], f:{}});
+   else if (bullet) { cur.todo.push(item); cur.last='todo'; }
+   else if (cur.last && cur.last!=='todo' && cur.f[cur.last]) cur.f[cur.last] += ' ' + item;
+   else cur.text += ' ' + item; }
   else if (sec==='p3') d.p3.push({b:bullet, t:item});
   else if (sec==='before') d.before.push(item);
   else if (sec && typeof d[sec]==='string') d[sec] += ' ' + item;
   else d.extra.push(item);
  }
  return d;
+}
+const STEPLAB = [
+ [/^why( this order| first| it comes first)?\s*:/i,'why'],
+ [/^(what to do|do this|your to-?dos?)\s*:/i,'do'],
+ [/^how long\s*:/i,'long'],
+ [/^(don('|’)t expect( yet)?|not yet|what not to expect( yet)?)\s*:/i,'notyet'],
+ [/^(what to )?expect\s*:/i,'expect'],
+ [/^watch (for|out for)\s*:/i,'watch']];
+/* older drafts write the step as one paragraph: sort its sentences into the same rows */
+function classify(text){
+ const out = {why:[], long:[], expect:[], notyet:[], watch:[], body:[]};
+ const sents = text.match(/[^.!?]+(?:\([^)]*\)[^.!?]*)*[.!?]+["”]?|[^.!?]+$/g) || [];
+ for (let s of sents){ s = s.trim(); if(!s) continue;
+  const lab = STEPLAB.find(([re]) => re.test(s));
+  if (lab && lab[1] !== 'do'){ const val = s.replace(lab[0],'').trim(); (lab[1]==='why' ? out.why : out[lab[1]]).push(val); continue; }
+  if (/\b(don('|’)?t|do not|not) expect\b/i.test(s)) out.notyet.push(s);
+  else if (/^about \d|^how long\b|\bhow long (this|it)\b|\b(takes?|last) (about|around|roughly)\b|\bdepends on (how|your)\b|\b\d+\s*(to|-)\s*\d+\s*(weeks?|months?|days?)\b/i.test(s)) out.long.push(s);
+  else if (/\bexpect\b|\byou (should|will|may) (start to )?(see|notice|feel|lose)\b/i.test(s)) out.expect.push(s);
+  else if (/\bwatch (out|for)\b|\bobstacle\b|\bcould get in the way\b/i.test(s)) out.watch.push(s);
+  else if (/\b(comes first|we do this first|this is first|because)\b/i.test(s) && !out.why.length) out.why.push(s);
+  else out.body.push(s);
+ }
+ return out;
+}
+function stepHTML(s){
+ const [t, rest] = splitTitle(s.text);
+ const c = classify(rest);
+ const why = s.f.why || c.why.join(' ');
+ const row = (k, val, cls='') => val ? `<div>${k}</div><div class="${cls}">${nb(val)}</div>` : '';
+ const todo = [...(s.f.do ? [s.f.do] : []), ...s.todo];
+ const rows = row('How long', s.f.long || c.long.join(' ')) + row('What to expect', s.f.expect || c.expect.join(' ')) + row('Not yet', s.f.notyet || c.notyet.join(' '), 'notyet') + row('Watch for', s.f.watch || c.watch.join(' '));
+ return `<div class="step"><div class="num">${esc(s.n)}</div><div><div class="ttl">${nb(t)}</div>${why?`<div class="why"><b>Why this step</b>${nb(why)}</div>`:''}${c.body.length?`<p class="more">${nb(c.body.join(' '))}</p>`:''}${todo.length?`<ul class="dots">${todo.map(x=>'<li>'+nb(x)+'</li>').join('')}</ul>`:''}${rows?`<div class="rows">${rows}</div>`:''}</div></div>`;
 }
 function splitTitle(t){ // first sentence becomes the card title
  let depth=0;
@@ -329,7 +418,9 @@ const unquote = s => s.replace(/^["“]|["”]$/g,'');
 function render(){
  const C = CONTENT[v('packet')], d = parse(document.getElementById('draft').value);
  syncFields(d);
- d.goal = v('goal'); d.start = v('startpt'); d.why = v('aff');
+ d.goal = v('goal'); d.start = v('startpt'); d.why = C.affirmation ? v('aff') : '';
+ document.getElementById('affwrap').hidden = !C.affirmation;
+ document.getElementById('startlab').textContent = C.startLabel;
  ['goal','aff'].forEach(id => document.getElementById(id).classList.toggle('needs', id==='goal' ? goalFlag(d) : negFlag(d)));
  const name = v('pname') || 'Your name', rd = v('rd') || 'your dietitian', start = v('start'), here = +v('here');
  let pages = [], pn = 0;
@@ -339,19 +430,20 @@ function render(){
  for (const m of C.modules){
   if (m==='cover'){
    page(`<div class="cover-top"><img src="__LOGO__" alt="Southwest Dietitian Group"><span class="tag">${esc(C.eyebrow)}</span></div>
-   <h1>${C.title[0]} <em>${C.title[1]}</em> ${C.title[2]}</h1>
+   <h1 class="${C.h1cls||''}">${C.titleHTML}</h1>
    <p class="who">Prepared for <b>${esc(name)}</b> with Dietitian ${esc(rd)} at Southwest Dietitian Group</p>
    <div class="quote ${goalFlag(d)?'flag':''}"><div class="lab">My goal</div><div class="q goal">${d.goal?nb(unquote(d.goal)):'<span class="empty">Your goal, with numbers</span>'}</div>${d.start?`<div class="startpt"><b>Where I\u2019m starting:</b> ${nb(d.start)}</div>`:''}</div>
-   <div class="quote sage ${negFlag(d)?'flag':''}"><div class="lab">My 2027 affirmation</div><div class="q">${d.why?nb(unquote(d.why)):'<span class="empty">In 2027, I feel encouraged and motivated.</span>'}</div></div>
+   ${C.affirmation?`<div class="quote sage ${negFlag(d)?'flag':''}"><div class="lab">My 2027 affirmation</div><div class="q">${d.why?nb(unquote(d.why)):'<span class="empty">In 2027, I feel encouraged and motivated.</span>'}</div></div>`:''}
    ${road}
-   <div class="next"><div><div class="k">Plan-start visit</div><div class="v">${esc(start||'To be scheduled')}</div></div><div><div class="k">My dietitian</div><div class="v">${esc(rd)}</div></div></div>`, 'cover');
+   <div class="next"><div><div class="k">${esc(C.startLabel==='Next visit'?'My next visit':C.startLabel)}</div><div class="v">${esc(start||'To be scheduled')}</div></div><div><div class="k">My dietitian</div><div class="v">${esc(rd)}</div></div></div>`, 'cover');
   }
   if (m==='plan'){
-   const steps = d.steps.map(s=>{ const [t,b]=splitTitle(s.text); return `<div class="step"><div class="num">${esc(s.n)}</div><div><div class="ttl">${nb(t)}</div>${b?'<p>'+nb(b)+'</p>':''}</div></div>`; }).join('');
+   const steps = d.steps.map(stepHTML).join('');
    page(`<div class="eye">Your order of operations</div><h2 class="t">My plan</h2>
    <div class="phase-h"><span class="n">Phase 1</span><span class="nm">Investigation</span></div>${d.p1.length?lines(d.p1):'<p class="empty">Phase One from Heidi’s draft will appear here.</p>'}
    <div class="phase-h"><span class="n">Phase 2</span><span class="nm">The Work</span></div>${steps||'<p class="empty">Each “Step 1.”, “Step 2.” line becomes a step card.</p>'}
    <div class="phase-h"><span class="n">Phase 3</span><span class="nm">Maintenance</span></div>${d.p3.length?lines(d.p3):'<p class="empty">Phase Three from Heidi’s draft will appear here.</p>'}
+   ${(d.monitor||d.visits)?`<div class="info2">${d.monitor?`<div class="ib"><div class="k">What we’ll monitor</div><p>${nb(d.monitor)}</p></div>`:''}${d.visits?`<div class="ib"><div class="k">How often we’ll meet</div><p>${nb(d.visits)}</p></div>`:''}</div>`:''}
    ${d.along?`<div class="along"><p>${nb(d.along).replace(/^Along the way/i,'<b>Along the way</b>')}</p></div>`:''}`);
   }
   if (m==='details'){
@@ -359,15 +451,22 @@ function render(){
    const todo = [...d.before, '__CS__'].map(x => x==='__CS__'
      ? `<li><b>Log in or sign up for your SDG Connection Space</b> at ${csLink}</li>` : `<li>${nb(x)}</li>`).join('');
    const cards = [`<div class="card"><div class="k">Steps to take before your next visit</div><ul class="dots checks">${todo}</ul></div>`];
-   const sup = [...document.querySelectorAll('#sup input[type=checkbox]:checked')].map(x => x.value);
+   const sup = [];
+   document.querySelectorAll('#sup > label.ck input[type=checkbox]:checked').forEach(x => {
+    if (x.id === 'callmaya') return;
+    if (x.id === 'fmn'){ const subs = [...document.querySelectorAll('#fmnsub input:checked')].map(y => y.value); sup.push(x.value + (subs.length ? ': ' + subs.join(', ') : '')); }
+    else if (x.id === 'evck'){ sup.push(x.value + (v('supevents') ? ': ' + v('supevents') : '')); }
+    else sup.push(x.value);
+   });
    if (v('supother')) sup.push(v('supother'));
-   if (sup.length) cards.push(`<div class="card"><div class="k">My SDG support</div><p>Your dietitian recommends adding these to your plan:</p><ul class="dots">${sup.map(x=>'<li><b>'+esc(x)+'</b></li>').join('')}</ul><p>Ask ${esc(v('rd')||'your dietitian')} in the portal or at your next visit to get started.</p></div>`);
+   const call = document.getElementById('callmaya').checked;
+   if (sup.length || call) cards.push(`<div class="card"><div class="k">My SDG support</div>${sup.length?`<p>Your dietitian recommends adding these to your plan:</p><ul class="dots">${sup.map(x=>'<li><b>'+esc(x)+'</b></li>').join('')}</ul>`:''}${call?`<p>I’d like you to schedule a 15-minute call with Maya, our founder, to talk through these options and find the right fit for you.</p><a class="callmaya" href="${MAYA_CALL}">Book my 15-minute call with Maya</a>`:''}<p>Questions? Ask ${esc(v('rd')||'your dietitian')} in the portal or at your next visit.</p></div>`);
    if (d.reset) cards.push(`<div class="card reset"><div class="k">My 14-Day Reset</div><p>${nb(d.reset)}</p><p>Your reset guide, tracker, meal plans, and recipes are in your <a href="${C.connect.resources}">2027 Goal Planning and 14-Day Reset Resources</a> inside your SDG Connection Space. New to Connection Space? <a href="${C.connect.url}"><b>Click here to LOG IN or SIGN UP</b></a> at ${csLink}.</p></div>`);
    cards.push(`<div class="card"><div class="k">My next appointment</div><p>${d.next?nb(d.next):esc(start||'To be scheduled')}</p></div>`);
    page(`<div class="eye">Keep this page handy</div><h2 class="t">Next steps</h2>${cards.join('')}`);
   }
   if (m==='obstacles'){
-   page(`<div class="eye">The HOW process</div><h2 class="t">Obstacles are expected in 2027</h2>
+   page(`<div class="eye">The HOW process</div><h2 class="t">${esc(C.obstaclesTitle)}</h2>
    <p>Every plan hits bumps: a busy week, a holiday, a number that won’t move. That is normal. It does not mean the plan is broken or that you did something wrong. We plan for it with the HOW process.</p>
    <div class="howsvg"><svg viewBox="0 0 772 320" role="img" aria-label="The HOW process: The Work, Obstacle Management, Reflect and Course Correct, then back to The Work">
     <defs><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A4753D"/></marker></defs>
@@ -390,8 +489,8 @@ function render(){
      .replace(/\{RD\}/g, esc(v('rd') || 'your dietitian'));
    page(`<div class="eye">Your community</div><h2 class="t">${esc(c.heading)}</h2><p class="intro">${nb(c.intro)}</p><p><b>${esc(c.lead)}</b></p>
    ${c.items.map((it,i)=>`<div class="comm"><div class="ic">${i+1}</div><div><h4>${fill(esc(it.h))}</h4>${fill(it.html)}${it.todo?`<div class="todo">${esc(it.todo)}</div>`:''}</div></div>`).join('')}
-   <div class="coming"><div class="k">${esc(c.comingHeading)}</div><p>${nb(c.coming)}</p></div>
-   <div class="close"><div class="q">${esc(C.closing[0])}</div><div class="s">${esc(C.closing[1])}</div></div>`);
+   ${c.quoteBox ? `<div class="coming quotebox"><p class="qq">${esc(C.closing[0])}</p><div class="sig">${esc(C.closing[1])}</div></div>`
+     : `<div class="coming"><div class="k">${esc(c.comingHeading)}</div><p>${nb(c.coming)}</p></div><div class="close"><div class="q">${esc(C.closing[0])}</div><div class="s">${esc(C.closing[1])}</div></div>`}`);
   }
  }
  document.getElementById('out').innerHTML = pages.join('');
@@ -403,48 +502,107 @@ function render(){
  const w = document.getElementById('warn');
  if (raw && goalFlag(d)) miss.push('__GOAL__');
  if (raw && negFlag(d)) miss.push('__NEG__');
+ if (d.steps.length > 4) miss.push('__MANY__');
  const goalMsg = miss.includes('__GOAL__') ? '<b>The goal needs numbers.</b> Add where they are starting and the target, for example: average blood sugar 160 to under 130, weight 182 to 150 lb, by June 2027. Fix it in the <b>Goal, with numbers</b> box below.' : '';
  const negMsg = miss.includes('__NEG__') ? '<b>Keep the affirmation positive.</b> Use only the feelings they want, in the present tense, for example: \u201cIn 2027, I feel encouraged and motivated.\u201d Leave out words like stuck, discouraged, or not. Fix it in the <b>2027 affirmation</b> box below.' : '';
- const rest = miss.filter(x => x !== '__GOAL__' && x !== '__NEG__');
+ const manyMsg = miss.includes('__MANY__') ? '<b>This plan has '+d.steps.length+' steps.</b> Keep The Work to 2 to 4 steps. Combine smaller steps, or save some for a later plan.' : '';
+ const rest = miss.filter(x => !x.startsWith('__'));
  w.className = 'warn' + (miss.length?' show':'');
- w.innerHTML = [goalMsg, negMsg, rest.length ? 'Heads up: I could not find <b>'+rest.map(esc).join(', ')+'</b> in the draft. Check the headings match Heidi\u2019s format.' : ''].filter(Boolean).join('<br><br>');
+ w.innerHTML = [goalMsg, negMsg, manyMsg, rest.length ? 'Heads up: I could not find <b>'+rest.map(esc).join(', ')+'</b> in the draft. Check the headings match Heidi\u2019s format.' : ''].filter(Boolean).join('<br><br>');
 }
 
-const EXAMPLE = `Your goal: Bring my A1c from 7.8 to under 6.5 and my weight from 182 to 140 pounds by December 2027.
+const EXAMPLE_2027 = `Your goal: Bring my A1c from 7.8 to under 6.5 and my weight from 182 to 140 pounds by December 2027.
 Starting point: A1c 7.8, average blood sugar 165, weight 182 pounds.
 Affirmation: In 2027, I feel in control of my health, encouraged, and motivated.
-Your pace: You chose to walk this year: steady steps you can keep.
 
 Phase One: Investigation
 Start a 7-day baseline tomorrow morning:
 - Weigh in at the same time each day.
 - Log all food honestly in MyFitnessPal, including emotional eating episodes.
-- Check your blood sugar by fingerstick every morning and evening, or wear a continuous glucose monitor if you can tolerate it. If the skin reaction becomes unbearable, remove it early and send a photo to the manufacturer for guidance.
-- At the end of the 7 days, weigh in again, download your MyFitnessPal PDF for the week, and submit the PDF, your before and after weights, and your blood sugar readings in the portal.
+- Check your blood sugar morning and evening.
+- On day 8, send your MyFitnessPal PDF, your weights, and your blood sugar readings in the portal.
 
 Phase Two: The Work
-Step 1. Reduce carbohydrates and increase protein (protein above 100 g a day, carbohydrates below 100 g a day). This should support blood sugar balance. We are likely going to need to transform a way of eating you have had for 45 years, and I will help you. How long this step takes depends on how much time you have to give it. We do this first because going straight into a calorie deficit now could cost you muscle. Don't expect weight loss here. Expect better blood sugar numbers and maybe more energy.
-Step 2. Get into a calorie deficit. Expect weight loss here. Your baseline week tells us your maintenance calories, and then we will build the deficit from there. A deficit of about 500 calories a day usually yields about 1 pound a week. How long depends on consistency. Emotional eating could be an obstacle here, and we can work through it together.
-Step 3. Bring your fiber up while weight loss is happening. It will not slow weight loss, so we can work on it in the background. I will give you ideas based on what you are eating, and with a focused effort we can get your fiber where it needs to be in about a month. You should start to see more solid bowel movements.
+Step 1. Build your protein and carb foundation.
+Why first: Going straight into a calorie deficit now could cost you muscle.
+- Protein above 100 g a day
+- Carbohydrates below 100 g a day
+- Protein at every meal, starting with breakfast
+How long: Depends on how much time you can give it. Most people need 4 to 6 weeks.
+Expect: Better blood sugar numbers and maybe more energy.
+Don't expect yet: Weight loss. That comes in Step 2.
+Watch for: Old habits on busy days. I will help you plan for those.
+Step 2. Get into a steady calorie deficit.
+Why first: Your baseline week tells us your maintenance calories, so the deficit fits your body.
+- About 500 calories a day below your maintenance number
+- Keep your Step 1 protein and carb habits
+How long: Depends on consistency. About 1 pound a week is a steady pace.
+Expect: Weight loss, with ups and downs from week to week.
+Don't expect yet: A loss every single week.
+Watch for: Emotional eating. We will work through it together.
 
 Phase Three: Maintenance
-Maintenance is a different skill entirely. How long you spend here depends on how your habits change through Phases One and Two. I will reassess when we get close, and we will build a clear order of operations for this phase together.
+Maintenance is a different skill entirely. I will reassess when we get close, and we will build a clear order of operations for this phase together.
 
-Along the way, we will monitor your weight, blood sugar, and labs, and adjust for any obstacles that come up.
+What we'll monitor: Weight, blood sugar, A1c every 3 months, and your energy.
+How often we'll meet: Every 2 weeks for the first 2 months, then monthly.
 
-Your 14-Day Reset: Starts January 5 and ends January 18. Protein target 100 g a day. Your changes: Greek yogurt and eggs stay in. Supplements: multivitamin with breakfast, probiotic at bedtime.
-When things get hard: I feel in control of my health, encouraged, and motivated.
+Your 14-Day Reset: Starts January 5 and ends January 18. Protein target 100 g a day.
 Before your next visit:
 - Get your A1c and lipid panel through your referring doctor before January 20.
-- Pick your reset start day and do your grocery shopping the weekend before.
+- Pick your reset start day and grocery shop the weekend before.
 Your next visit: January 20. We start your plan.`;
+const EXAMPLE_NEW = `Your goal: Bring my weight from 244 to under 200 pounds by December 2027.
+Starting point: Weight 244 pounds.
 
-['packet','pname','rd','start','here','draft','supother'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+Phase One: Investigation
+First, we gather the information we need so your plan fits you:
+- Log what you eat for 7 days so we can learn your baseline and maintenance calories.
+- Ask your doctor to check your thyroid beyond TSH, including free T4 and T3.
+- Talk with your prescriber about how you are feeling on your current medications.
+
+Phase Two: The Work
+Step 1. Mindset work.
+Why first: All-or-nothing thinking and negative self-talk are what have knocked you off track before.
+- When your brain says "never," answer with "not yet."
+- When something doesn't go as planned, say what happened and stop there.
+- Write down one thing each day you are grateful for or proud of.
+- Send your weekly win through the portal.
+How long: About 4 to 8 weeks of focused practice, and you will keep these skills the whole way through.
+Expect: You will catch negative thoughts sooner and bounce back faster after a slip.
+Don't expect yet: The negative voice to disappear completely, or weight loss to be the main result.
+Watch for: The "screw it" moment. I will help you work through it.
+Step 2. A steady calorie deficit.
+Why first: Once we know your baseline, the deficit can be small and sustainable.
+- About 500 calories a day below what your body needs
+- Being a little hungry is normal; feeling starved is not
+How long: Depends on consistency and on keeping up your Step 1 mindset work.
+Expect: About 1 pound a week on average.
+Don't expect yet: A loss every single week. Ups and downs are normal.
+Watch for: All-or-nothing thinking after a slip, eating out, travel, and online advice that isn't your plan.
+
+Phase Three: Maintenance
+Maintenance is a different skill entirely. I will reassess when we get close, and we will build a clear order of operations for this phase together.
+
+What we'll monitor: Weight, movement, mood, and thyroid labs.
+How often we'll meet: Every 2 weeks for the first month, then monthly.
+
+Before your next visit:
+- Walk 15 minutes three times a week, starting Monday.
+- Log your food for 7 days.
+- Ask your doctor about thyroid labs.
+Your next visit: January 19 at 5:15 PM.`;
+const EXAMPLES = {y2027: EXAMPLE_2027, newpt: EXAMPLE_NEW};
+
+['packet','pname','rd','start','here','draft','supother','supevents'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+document.getElementById('packet').addEventListener('change',render);
+document.getElementById('fmnsub').addEventListener('change', () => { if (document.querySelector('#fmnsub input:checked')) document.getElementById('fmn').checked = true; render(); });
+document.getElementById('supevents').addEventListener('input', () => { if (v('supevents')) document.getElementById('evck').checked = true; });
 document.getElementById('sup').addEventListener('change', render);
 Object.keys(FIELDS).forEach(id => document.getElementById(id).addEventListener('input', e => { e.target.dataset.edited = e.target.value.trim() ? '1' : ''; render(); }));
 document.getElementById('out').addEventListener('click', e => { const q = e.target.closest('.quote.flag'); if (!q) return;
  const el = document.getElementById(q.classList.contains('sage') ? 'aff' : 'goal'); el.scrollIntoView({behavior:'smooth', block:'center'}); el.focus(); el.select(); });
-document.getElementById('dl').onclick = () => { const n=v('pname'); const old=document.title; document.title = 'My 2027 Plan' + (n?' - '+n:''); window.print(); setTimeout(()=>document.title=old, 500); };
+document.getElementById('dl').onclick = () => { const n=v('pname'); const old=document.title; document.title = CONTENT[v('packet')].docTitle + (n?' - '+n:''); window.print(); setTimeout(()=>document.title=old, 500); };
 /* two-click confirm, no pop-up dialogs */
 function twoClick(id, label, ask, needsAsk, act){
  const b = document.getElementById(id); let armed = false, t;
@@ -454,11 +612,11 @@ function twoClick(id, label, ask, needsAsk, act){
  };
 }
 twoClick('clear','Clear','Click again to clear', () => true, () => {
- ['pname','rd','start','draft','supother'].forEach(id=>document.getElementById(id).value=''); document.querySelectorAll('#sup input[type=checkbox]').forEach(x=>x.checked=false); resetFields(); document.getElementById('here').value='1'; render(); });
-twoClick('ex','Load example','Replace your text?', () => v('draft') !== '' && v('draft') !== EXAMPLE.trim(), () => {
+ ['pname','rd','start','draft','supother','supevents'].forEach(id=>document.getElementById(id).value=''); document.querySelectorAll('#sup input[type=checkbox]').forEach(x=>x.checked=false); resetFields(); document.getElementById('here').value='1'; render(); });
+twoClick('ex','Load example','Replace your text?', () => v('draft') !== '' && !Object.values(EXAMPLES).some(x => x.trim() === v('draft')), () => {
  const set = (id,val) => { const el=document.getElementById(id); if(!el.value.trim()) el.value=val; };
- set('pname','Sample'); set('rd','Your RD'); set('start','January 20, 2027');
- document.getElementById('draft').value = EXAMPLE; resetFields(); render();
+ set('pname','Sample'); set('rd','Your RD'); set('start', v('packet')==='newpt' ? 'January 19, 2027' : 'January 20, 2027');
+ document.getElementById('draft').value = EXAMPLES[v('packet')]; resetFields(); render();
  document.getElementById('out').scrollIntoView({behavior:'smooth', block:'start'}); });
 /* scale the letter-size preview to fit beside the sidebar */
 const fit = () => { const m=document.querySelector('.main'), p=document.getElementById('out'); if(!m||!p) return;
