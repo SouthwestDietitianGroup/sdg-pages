@@ -284,7 +284,11 @@ CONTENT.newpt = {
 };
 
 /* ================= PARSER ================= */
-const clean = s => s.replace(/\*\*/g,'').replace(/^["“”]+|["“”]+$/g,'').replace(/\s+/g,' ').trim();
+const clean = s => { s = s.replace(/\*\*/g,'').replace(/\s+/g,' ').trim();
+ const q = (s.match(/["“”]/g)||[]).length;
+ if (/^["“”]/.test(s) && /["“”]$/.test(s) && q === 2) return s.slice(1,-1).trim(); /* a whole "quoted" line from Heidi */
+ if (q % 2 === 1) s = s.replace(/^["“”]+/,'').replace(/["“”]+$/,''); /* stray quote */
+ return s.trim(); };
 function parse(txt){
  const mk = txt.search(/PATIENT[- ]FACING DRAFT/i);
  if (mk >= 0) txt = txt.slice(txt.indexOf('\n', mk) + 1);
